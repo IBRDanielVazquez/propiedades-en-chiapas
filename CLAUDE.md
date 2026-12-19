@@ -13,7 +13,11 @@ PROYECTO / PASO ACTUAL / OBJETIVO DEL PASO / HERRAMIENTA USADA / PROMPT USADO / 
 
 - React 19 + Vite 8, React Router 7, react-helmet-async
 - Supabase (proyecto `lfmbhdtrxmtxjwyfzdcz`) — auth + Postgres, tabla principal `properties`
-- Deploy: **siempre `git push origin main`** (Vercel conectado al repo). Nunca `npx vercel --prod` ni FTP directo — hay scripts legacy de FTP (`deploy_chiapas.js`, `ftp_5_images.js`, etc.) que son de una migración vieja desde Hostinger, no el flujo actual.
+- Deploy (desde 2026-12-19): **Hostinger**, no Vercel. Hostinger tiene auto-deploy desde GitHub (Node.js build, app_type vite, `npm run build`, salida `dist/` → `public_html`). Un push a la rama configurada reconstruye y publica solo. Revisar/cambiar la rama con el conector de Hostinger (`hosting_get-deployment`, `hosting_deploy`). Vercel queda como legado: no usar `npx vercel --prod`; los scripts FTP viejos (`deploy_chiapas.js`, etc.) tampoco.
+  - `public/.htaccess` es la configuración del servidor (equivale a `vercel.json`): HTTPS sin www, cabeceras, rewrites de rutas React, 404 real con `404.html`, API PHP. Si agregas una ruta nueva en `src/App.jsx`, agrégala también en `.htaccess` o devolverá 404.
+  - API: `public/api/whatsapp-events.php` y `public/api/ibr/citas.php` (proxies a Google Apps Script; reemplazan a `api/*.js` de Vercel).
+  - Landing nueva = carpeta `public/<slug>/index.html` + push. Se sirve sola en `/<slug>/`; súmala a `public/sitemap.xml` y `public/llms.txt`.
+  - DNS: el dominio está registrado en Namecheap. Mientras sus nameservers sean de Namecheap, la zona DNS de Hostinger no tiene efecto.
 - Repo local: este mismo directorio. Repo remoto: GitHub `IBRDanielVazquez/propiedades-en-chiapas` (el MCP de GitHub de esta sesión no tenía credenciales válidas al 2026-09-04 — verificar).
 
 ## Regla no negociable de marca (de `.agents/AGENTS.md`)
