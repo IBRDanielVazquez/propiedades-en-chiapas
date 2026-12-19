@@ -97,11 +97,11 @@
       "destination": "/:folder/index.html"
     },
     {
-      "source": "/:route(card|l|propiedad|crm|preview|rioja)/:rest*",
+      "source": "/(card|l|propiedad|crm|preview|rioja)/(.*)",
       "destination": "/index.html"
     },
     {
-      "source": "/:page(asesores|bella-vista|bella-vista-ocozocoautla|cascadas-del-sur|privacidad|rioja|crm)",
+      "source": "/(asesores|bella-vista|bella-vista-ocozocoautla|cascadas-del-sur|privacidad|rioja|crm)/?",
       "destination": "/index.html"
     }
   ]
