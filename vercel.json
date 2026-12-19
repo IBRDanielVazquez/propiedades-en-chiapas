@@ -64,15 +64,6 @@
       ]
     },
     {
-      "source": "/",
-      "headers": [
-        {
-          "key": "Link",
-          "value": "<https://propiedadesenchiapas.com/llms.txt>; rel=\"describedby\"; type=\"text/plain\", <https://propiedadesenchiapas.com/sitemap.xml>; rel=\"sitemap\""
-        }
-      ]
-    },
-    {
       "source": "/preview/:path*",
       "headers": [
         {
@@ -97,11 +88,7 @@
       "destination": "/:folder/index.html"
     },
     {
-      "source": "/(card|l|propiedad|crm|preview|rioja)/(.*)",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/(asesores|bella-vista|bella-vista-ocozocoautla|cascadas-del-sur|privacidad|rioja|crm)/?",
+      "source": "/((?!.*\\.).*)",
       "destination": "/index.html"
     }
   ]
