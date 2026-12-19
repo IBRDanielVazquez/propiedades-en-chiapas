@@ -8,7 +8,7 @@ import {
   TrendingUp, AlertTriangle,
 } from 'lucide-react';
 import { supabase } from '../supabaseClient';
-import logo from '../assets/logo-pec.png';
+import logo from '../assets/logo-pec.webp';
 import DevelopmentCard from './DevelopmentCard';
 import DevelopmentDetailModal from './DevelopmentDetailModal';
 import { DESARROLLOS } from '../data/desarrollos';
@@ -707,7 +707,7 @@ export default function Home({ session }) {
         <header className="pec-hd">
           <div className="pec-hd-in">
             <div className="pec-logo">
-              <img src={logo} alt="Propiedades en Chiapas" className="pec-logo-img" />
+              <img src={logo} alt="Propiedades en Chiapas" className="pec-logo-img" width="70" height="48" fetchpriority="high" />
             </div>
             <button className="pec-login" onClick={() => navigate('/crm')}>Iniciar sesión</button>
           </div>

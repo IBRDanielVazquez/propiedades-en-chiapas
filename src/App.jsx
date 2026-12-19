@@ -3,19 +3,27 @@ import { HelmetProvider } from 'react-helmet-async';
 import { Routes, Route } from 'react-router-dom';
 import { supabase } from './supabaseClient';
 import Home from './components/Home';
-import DigitalCard from './components/DigitalCard';
-import Dashboard from './components/Dashboard';
-import Login from './components/Login';
-import LandingCaptacion from './components/LandingCaptacion';
-import LandingViewer from './components/LandingViewer';
-import BellaVistaLanding from './modules/developments/bella-vista/BellaVistaLanding';
-import RiojaLanding from './modules/developments/rioja/RiojaLanding';
-import Rioja360TourPage from './modules/developments/rioja/Rioja360TourPage';
-import CascadasLanding from './modules/developments/cascadas/CascadasLanding';
-import AvisoPrivacidad from './components/AvisoPrivacidad';
-import PropertyDetail from './components/PropertyDetail';
-import LeadsDashboard from './components/LeadsDashboard';
-import NotFound from './components/NotFound';
+const DigitalCard = lazy(() => import('./components/DigitalCard'));
+const Dashboard = lazy(() => import('./components/Dashboard'));
+const Login = lazy(() => import('./components/Login'));
+const LandingCaptacion = lazy(() => import('./components/LandingCaptacion'));
+const LandingViewer = lazy(() => import('./components/LandingViewer'));
+const BellaVistaLanding = lazy(() => import('./modules/developments/bella-vista/BellaVistaLanding'));
+const RiojaLanding = lazy(() => import('./modules/developments/rioja/RiojaLanding'));
+const Rioja360TourPage = lazy(() => import('./modules/developments/rioja/Rioja360TourPage'));
+const CascadasLanding = lazy(() => import('./modules/developments/cascadas/CascadasLanding'));
+const AvisoPrivacidad = lazy(() => import('./components/AvisoPrivacidad'));
+const PropertyDetail = lazy(() => import('./components/PropertyDetail'));
+const LeadsDashboard = lazy(() => import('./components/LeadsDashboard'));
+const NotFound = lazy(() => import('./components/NotFound'));
+
+// Carga de rutas secundarias bajo demanda: el Home ya no descarga CRM, landings ni tours.
+const RouteFallback = () => (
+  <div style={{ minHeight:'100vh', display:'flex', alignItems:'center', justifyContent:'center', background:'#0f172a' }}>
+    <div style={{ width:'36px', height:'36px', border:'3px solid rgba(255,255,255,0.2)', borderTopColor:'#38bdf8', borderRadius:'50%', animation:'spin 0.8s linear infinite' }} />
+    <style>{'@keyframes spin { to { transform: rotate(360deg); } }'}</style>
+  </div>
+);
 
 const Tour360Editor = lazy(() => import('./modules/developments/rioja/components/Tour360Editor'));
 
@@ -111,6 +119,7 @@ export default function App() {
   return (
     <ErrorBoundary>
       <HelmetProvider>
+        <Suspense fallback={<RouteFallback />}>
         <Routes>
           <Route path="/card/:slug" element={<DigitalCard />} />
           <Route path="/l/:slug" element={<LandingViewer />} />
@@ -128,6 +137,7 @@ export default function App() {
           <Route path="/" element={<Home session={session} />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </Suspense>
       </HelmetProvider>
     </ErrorBoundary>
   );

@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /crm/
 Disallow: /preview/
+Disallow: /ibr-dashboard/
 
 Sitemap: https://propiedadesenchiapas.com/sitemap.xml

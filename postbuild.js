@@ -123,6 +123,71 @@ fs.mkdirSync(cascadasDir, { recursive: true });
 fs.writeFileSync(path.join(cascadasDir, 'index.html'), cascadasContent);
 console.log('Successfully generated dist/cascadas-del-sur/index.html with specific metadata.');
 
+// 404 real: Vercel sirve dist/404.html con estatus 404 para rutas inexistentes;
+// React monta y muestra el componente NotFound.
+fs.writeFileSync(path.resolve('dist/404.html'), content.replace('</head>', '<meta name="robots" content="noindex" /></head>'));
+console.log('Generated dist/404.html');
+
+// ==========================================================================
+// HOME LEGIBLE PARA BUSCADORES E IA: metadatos, JSON-LD y contenido en el HTML crudo
+// (createRoot reemplaza este contenido al montar React; no cambia la UI).
+// ==========================================================================
+const SITE = 'https://propiedadesenchiapas.com';
+const homeJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+        {
+            '@type': 'RealEstateAgent',
+            '@id': `${SITE}/#org`,
+            name: 'Propiedades en Chiapas',
+            url: `${SITE}/`,
+            logo: `${SITE}/og-portal.jpg`,
+            image: `${SITE}/og-portal.jpg`,
+            description: 'Portal inmobiliario de Chiapas: casas, terrenos, desarrollos y locales comerciales en Tuxtla Gutiérrez, Berriozábal, Ocozocoautla y alrededores.',
+            telephone: '+52 961 246 6204',
+            email: 'contacto@propiedadesenchiapas.com',
+            areaServed: { '@type': 'State', name: 'Chiapas' },
+            address: { '@type': 'PostalAddress', addressRegion: 'Chiapas', addressCountry: 'MX' },
+            contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', telephone: '+52 961 246 6204', email: 'contacto@propiedadesenchiapas.com', availableLanguage: 'es' }]
+        },
+        {
+            '@type': 'WebSite',
+            '@id': `${SITE}/#website`,
+            url: `${SITE}/`,
+            name: 'Propiedades en Chiapas',
+            inLanguage: 'es-MX',
+            publisher: { '@id': `${SITE}/#org` }
+        }
+    ]
+};
+const homeDescription = 'Casas, terrenos, desarrollos y locales comerciales en Chiapas. Terrenos con escritura pública y financiamiento en Tuxtla Gutiérrez, Berriozábal y Ocozocoautla.';
+const homeHead = `<meta name="description" content="${homeDescription}" /><link rel="canonical" href="${SITE}/" /><link rel="alternate" type="text/plain" href="${SITE}/llms.txt" title="llms.txt" /><script type="application/ld+json">${JSON.stringify(homeJsonLd)}</script></head>`;
+const homeBody = `<div id="root"><main style="max-width:760px;margin:48px auto;padding:24px;font-family:system-ui,sans-serif;color:#0A0838">`
+    + `<h1>Propiedades en Chiapas: casas, terrenos y desarrollos</h1>`
+    + `<p>${homeDescription}</p>`
+    + `<h2>Desarrollos</h2><ul>`
+    + `<li><a href="/rioja/">RIOJA — terrenos en Berriozábal</a></li>`
+    + `<li><a href="/cascadas-del-sur/">Cascadas del Sur — terrenos de 200 m² en Berriozábal</a></li>`
+    + `<li><a href="/bella-vista-terrenos-en-ocozocoautla-en-pagos/">Bella Vista — terrenos en Ocozocoautla</a></li>`
+    + `<li><a href="/la-canada-desarrollo-eco-campestre/">La Cañada — desarrollo eco-campestre</a></li>`
+    + `<li><a href="/monte-de-los-olivos/">Monte de los Olivos — Berriozábal</a></li>`
+    + `<li><a href="/colinas-del-campestre/">Colinas del Campestre — Tuxtla Gutiérrez</a></li>`
+    + `<li><a href="/el-higo-copoya-terrenos-10x20-en-copoya/">El Higo — terrenos 10×20 en Copoya</a></li>`
+    + `<li><a href="/fraccionamiento-montecristo/">Fraccionamiento Montecristo</a></li>`
+    + `<li><a href="/la-sima-park-terrenos-en-ocozocoautla/">La Sima Park — Ocozocoautla</a></li>`
+    + `<li><a href="/cuauhtli-terrenos-en-venta-en-el-jobo/">Cuauhtli — terrenos en El Jobo</a></li>`
+    + `<li><a href="/quinta-en-berriozabal/">Quinta en Berriozábal</a></li>`
+    + `</ul>`
+    + `<h2>Contacto</h2><p>Teléfono y WhatsApp: <a href="tel:+529612466204">961 246 6204</a> · Correo: <a href="mailto:contacto@propiedadesenchiapas.com">contacto@propiedadesenchiapas.com</a></p>`
+    + `<p><a href="/asesores">¿Eres asesor inmobiliario? Publica tus propiedades</a> · <a href="/privacidad">Aviso de privacidad</a></p>`
+    + `</main></div>`;
+let homeHtml = fs.readFileSync(indexPath, 'utf-8');
+if (!homeHtml.includes('rel="canonical"')) {
+    homeHtml = homeHtml.replace('</head>', homeHead).replace('<div id="root"></div>', homeBody);
+    fs.writeFileSync(indexPath, homeHtml);
+    console.log('Home: metadatos, JSON-LD y contenido estático inyectados en dist/index.html');
+}
+
 // Todas las landings registran aperturas de WhatsApp mediante un único punto.
 const injectWhatsappCapture = (directory) => {
     for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
