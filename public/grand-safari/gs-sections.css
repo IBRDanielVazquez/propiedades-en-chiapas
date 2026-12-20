@@ -393,3 +393,38 @@
 #master-plan .mp-marker span{background:#1f261b;color:#f3e4cb;border:2px solid #f3e4cb;box-shadow:0 6px 14px #0006}
 #master-plan .mp-landscape{opacity:.28}
 #master-plan .mp-panel a{color:#5b4a2c;border-color:#5b4a2c66}
+/* ===== v8: video de terreno a su tamaño, scroll cinematográfico y footer ===== */
+.gs-vp.gsp-real{width:34%;left:-1%;top:57%}
+@media(max-width:700px){.gs-vp.gsp-real{width:36%;left:0;top:60%}.gs-vp.gsp-real .gs-vp-play{width:40px;height:40px;margin:-20px 0 0 -20px}.gs-vp.gsp-real .gs-vp-label{font-size:8px;letter-spacing:.12em}}
+.gs-sp [data-sp~=zoom] img{scale:calc(1.32 - .32*var(--e,1));transition:scale .1s linear}
+.gs-sp [data-sp~=slideR]{translate:calc((1 - var(--e,1))*55%) calc((1 - var(--e,1))*8%);opacity:calc(.15 + .85*var(--e,1))}
+.gs-sp [data-sp~=spin]{rotate:calc(var(--p,.5)*160deg)}
+.gs-sp [data-sp~=pop]{scale:calc(.35 + .65*var(--e,1));rotate:calc((1 - var(--e,1))*-30deg);opacity:var(--e,1)}
+.gs-sp [data-sp~=clip]{clip-path:inset(calc((1 - var(--e,1))*16%) calc((1 - var(--e,1))*10%) round 6px)}
+.gs-sp [data-sp~=clip]>video,.gs-sp [data-sp~=clip]>img{scale:calc(1.3 - .3*var(--e,1))}
+.gs-sp [data-sp~=track]{transform-origin:0 70%;scale:calc(.78 + .22*var(--e,1));opacity:calc(.15 + .85*var(--e,1));filter:blur(calc((1 - var(--e,1))*6px))}
+.gs-sp [data-sp~=pan]{scale:calc(.82 + .18*var(--e,1));translate:0 calc((1 - var(--e,1))*40px)}
+.gs-sp [data-sp~=rise]{opacity:var(--e,1);translate:0 calc((1 - var(--e,1))*50px)}
+.gs-sp .closing-image[data-sp~=zoom] img{width:100%;height:100%;object-fit:cover;scale:calc(1.35 - .35*var(--e,1))}
+/* Footer */
+.gsft{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 15% 0%,#22351f 0%,#121c13 60%),#121c13;color:var(--cream);padding:clamp(56px,7vw,96px) var(--gutter) 28px;border-top:1px solid #d6bd8455}
+.gsft:before{content:"";position:absolute;inset:0;background:url(assets/silhouettes.webp) center bottom/min(1400px,140%) auto no-repeat;opacity:.07;pointer-events:none}
+.gsft-vines{position:absolute;top:-10px;right:-40px;width:min(42vw,420px);height:240px;background:url(assets/vines.svg) right top/contain no-repeat;opacity:.18;pointer-events:none}
+.gsft-in{position:relative;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.25fr .7fr 1fr;gap:clamp(36px,5vw,72px);align-items:start}
+.gsft-brand{display:flex;gap:20px;align-items:flex-start}
+.gsft-brand img{width:86px;height:86px;border-radius:50%;box-shadow:0 0 0 1px #d6bd8466,0 14px 30px #0008;flex:none}
+.gsft-name{font:700 clamp(30px,3vw,40px)/1 var(--serif);color:var(--gold);letter-spacing:.02em;text-transform:uppercase}
+.gsft-sub{font:600 11px/1 var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--cream);margin-top:9px}
+.gsft-tag{margin-top:18px;max-width:34ch;font:italic 17px/1.5 var(--serif);color:#f3e4cbcc}
+.gsft-h{font:700 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.gsft-nav{display:flex;flex-direction:column;gap:2px}
+.gsft-nav a{font:500 16px/1 var(--sans);color:var(--cream);padding:9px 0;width:max-content;background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 1px no-repeat;transition:background-size .4s,color .3s}
+.gsft-nav a:hover{color:var(--gold);background-size:100% 1px}
+.gsft-copy{font:16px/1.5 var(--sans);color:#f3e4cbcc;margin-bottom:20px;max-width:34ch}
+.gsft-btn{width:100%;max-width:340px;justify-content:space-between;text-transform:uppercase;font-size:15px}
+.gsft-maps{display:inline-block;margin-top:16px;font:500 13px/1.4 var(--sans);color:var(--gold);border-bottom:1px solid #d6bd8477;padding-bottom:3px}
+.gsft-legal{position:relative;max-width:1240px;margin:clamp(44px,6vw,72px) auto 0;padding-top:22px;border-top:1px solid #d6bd8433;font:12px/1.6 var(--sans);color:#f3e4cb99}
+.gsft-row{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;margin-top:10px;letter-spacing:.04em}
+.gsft-row a{color:var(--gold)}
+@media(max-width:900px){.gsft-in{grid-template-columns:1fr 1fr}.gsft-brand{grid-column:1/-1}}
+@media(max-width:600px){.gsft-in{grid-template-columns:1fr;gap:34px}.gsft-brand{flex-direction:column;align-items:center;text-align:center}.gsft-tag{margin-inline:auto}.gsft-nav{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.gsft-nav .gsft-h{grid-column:1/-1}.gsft-btn{max-width:none}.gsft-row{flex-direction:column}.gsft-cta,.gsft-nav{text-align:left}}
