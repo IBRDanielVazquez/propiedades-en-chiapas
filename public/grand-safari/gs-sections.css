@@ -530,3 +530,27 @@ html.gsi-lock .gs-wa{opacity:0}
 @media(max-width:700px){.gs-amen-pin.gs-pin .gsr-rail{grid-auto-columns:min(82vw,calc((100svh - 68px - 120px)*.8))}}
 @media(min-width:701px){.gs-amen-pin.gs-pin .gsr-rail{grid-auto-columns:clamp(260px,min(31vw,calc((100svh - 84px - 120px)*.8)),520px)}}
 .gs-vp video{transition:none}
+/* ===== v16: sin espacios en blanco en galerías fijas, video que se abre al llegar, gancho $1,000 grande ===== */
+.gs-pin-stick{height:auto!important;justify-content:flex-start!important;padding-block:14px 18px}
+.gs-pin,.gs-amen-pin.gs-pin{height:auto}
+@media(max-width:700px){.gs-amen-pin.gs-pin .gsr-rail,.gs-pin .gsr-rail{grid-auto-columns:80vw}}
+@media(min-width:701px){.gs-amen-pin.gs-pin .gsr-rail,.gs-pin .gsr-rail{grid-auto-columns:clamp(260px,min(31vw,calc((100svh - 84px - 260px)*.8)),460px)}}
+/* video: se "abre" al entrar en pantalla */
+.gs-vp:not(.gsp-real){clip-path:inset(9% 7% round 10px);scale:.94;transition:clip-path 1s cubic-bezier(.2,.7,.2,1),scale 1s cubic-bezier(.2,.7,.2,1)}
+.gs-vp.gsp-real{scale:.7;transition:scale .9s cubic-bezier(.3,1.4,.5,1)}
+.gs-vp.is-open:not(.gsp-real){clip-path:inset(0 0 round 6px);scale:1}
+.gs-vp.gsp-real.is-open{scale:1}
+.gs-vp.is-open .gs-vp-play{scale:.8}
+.gs-sp [data-sp~=clip]{clip-path:none}
+.gs-sp [data-sp~=clip]>video{scale:none}
+.gs-sp [data-sp~=pop]{scale:none;rotate:none;opacity:1}
+/* gancho $1,000 */
+.gsp-pill{max-width:520px;padding:18px 24px 18px 18px;gap:18px;border-radius:20px;background:linear-gradient(135deg,#1c2a17,#2a3d22);box-shadow:0 18px 40px #202b1a55,inset 0 0 0 1px #d6bd8455}
+.gsp-pill-ico{width:54px;height:54px}
+.gsp-pill p{font-size:15px;line-height:1.35}
+.gsp-hook-k{display:block;font:700 12px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#eadfc6cc}
+.gsp-hook{display:block;font:800 clamp(52px,13vw,68px)/.95 var(--sans)!important;letter-spacing:-.03em;margin:4px 0 6px;background:linear-gradient(180deg,#f3dfa8,#c9a45e);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.gsp-hook-t{display:block}
+@media(prefers-reduced-motion:reduce){.gs-vp:not(.gsp-real),.gs-vp.gsp-real{clip-path:none;scale:1;transition:none}}
+/* v17: galerías sin fijar (sin huecos) */
+.gs-drive{scroll-snap-type:none!important;overflow-x:hidden!important;scroll-behavior:auto!important}

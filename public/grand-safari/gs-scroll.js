@@ -25,51 +25,44 @@ addEventListener("scroll",go,{passive:true});addEventListener("resize",go);
 reduced.addEventListener?.("change",go);
 go();
 })();
-/* Galerías fijas (fauna y amenidades): el scroll vertical recorre las tarjetas, avanza y retrocede. */
+/* Galerías (amenidades y fauna): el scroll vertical las recorre de lado, avanza y retrocede. Sin fijar la sección: no deja espacios en blanco. */
 (()=>{
 "use strict";
 if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
 const head=()=>document.querySelector(".header")?.offsetHeight||68;
-function pin(sec,navRoot,host){
-  if(!sec)return;const rail=sec.querySelector(".gsr-rail");if(!rail)return;
-  const stick=document.createElement("div");stick.className="gs-pin-stick";
-  while(sec.firstChild)stick.appendChild(sec.firstChild);sec.appendChild(stick);
-  sec.classList.add("gs-pin");host?.classList.add("gs-pin-host");
-  let len=0,max=0,ticking=false;
-  function measure(){max=Math.max(0,rail.scrollWidth-rail.clientWidth);len=max*1.15;sec.style.setProperty("--pin",len+"px");go()}
-  function frame(){ticking=false;const t=sec.getBoundingClientRect().top-head();const pr=len?Math.min(1,Math.max(0,-t/len)):0;rail.scrollLeft=pr*max;sec.style.setProperty("--pr",pr.toFixed(4))}
+function drive(root){
+  const rail=root?.querySelector(".gsr-rail");if(!rail)return;
+  rail.classList.add("gs-drive");let ticking=false,max=0,step=0;
+  const n=rail.querySelectorAll(".gsr-card").length;
+  function measure(){max=Math.max(0,rail.scrollWidth-rail.clientWidth);step=max/Math.max(1,n-1);go()}
+  function frame(){ticking=false;const r=rail.getBoundingClientRect(),vh=innerHeight,h0=head();
+    const start=vh*.92,end=h0+8;const t=Math.min(1,Math.max(0,(start-r.top)/(start-end)));
+    const e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;rail.scrollLeft=e*max}
   const go=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}};
   addEventListener("scroll",go,{passive:true});addEventListener("resize",measure);addEventListener("load",measure);
-  navRoot.querySelectorAll("[data-gsr-prev],[data-gsr-next]").forEach(b=>b.addEventListener("click",e=>{e.stopImmediatePropagation();e.preventDefault();const n=rail.querySelectorAll(".gsr-card").length;scrollBy({top:(b.hasAttribute("data-gsr-next")?1:-1)*len/Math.max(1,n-1),behavior:"smooth"})},true));
+  root.querySelectorAll("[data-gsr-prev],[data-gsr-next]").forEach(b=>b.addEventListener("click",e=>{e.stopImmediatePropagation();e.preventDefault();const r=rail.getBoundingClientRect(),span=innerHeight*.92-head()-8;scrollBy({top:(b.hasAttribute("data-gsr-next")?1:-1)*span/Math.max(1,n-1),behavior:"smooth"})},true));
   measure();setTimeout(measure,1200);
 }
-const fauna=document.querySelector(".gs-sanct .gs-fauna");pin(fauna,fauna,document.querySelector(".gs-sanct"));
-const amen=document.querySelector(".gs-amen");pin(amen?.querySelector(".gs-amen-pin"),amen,amen);
+drive(document.querySelector(".gs-sanct .gs-fauna"));drive(document.querySelector(".gs-amen"));
 })();
-/* Videos controlados por el scroll: bajar avanza el video, subir lo regresa. */
+/* Videos: al llegar con el scroll, la vista previa se abre y se reproduce sola (en silencio); al salir se pausa. */
 (()=>{
 "use strict";
-const vids=[...document.querySelectorAll(".gs-vp video")];if(!vids.length)return;
-const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const state=new Map(vids.map(v=>[v,{cur:0,ready:false}]));
-function load(v){if(!v.dataset.src)return;v.preload="auto";v.src=v.dataset.src;v.removeAttribute("data-src");v.muted=true;v.load();
-  v.addEventListener("loadeddata",()=>{st0(v);go()},{once:true})}
-function st0(v){if(state.get(v).primed)return;state.get(v).primed=true;const p=v.play();if(p&&p.then)p.then(()=>{v.pause();go()}).catch(()=>{});}
-if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){load(e.target);io.unobserve(e.target)}}),{rootMargin:"700px 0px"});vids.forEach(v=>io.observe(v))}else vids.forEach(load);
-if(reduced)return;
-let ticking=false;
-function frame(){ticking=false;const vh=innerHeight;let again=false;
-  for(const v of vids){const st=state.get(v);if(v.readyState<2||!v.duration)continue;
-    const r=(v.closest(".gs-vp")||v).getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)continue;
-    if(!v.paused&&st.primed)v.pause();
-    const p=Math.min(1,Math.max(0,(vh-r.top)/(vh+r.height)));const target=p*(v.duration-.08);
-    st.cur+= (target-st.cur)*.35; if(Math.abs(target-st.cur)>.02)again=true; else st.cur=target;
-    if(Math.abs(v.currentTime-st.cur)>.03){try{v.currentTime=st.cur}catch(e){}}
-  }
-  if(again)go();
-}
-const go=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}};
-addEventListener("scroll",go,{passive:true});addEventListener("resize",go);go();
+const vids=[...document.querySelectorAll(".gs-vp video")];if(!vids.length||!("IntersectionObserver" in window))return;
+const load=v=>{if(v.dataset.src){v.src=v.dataset.src;v.removeAttribute("data-src")}v.muted=true;v.loop=true;v.playsInline=true};
+const pre=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){load(e.target);pre.unobserve(e.target)}}),{rootMargin:"600px 0px"});
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target,b=v.closest(".gs-vp");if(e.isIntersecting){load(v);b?.classList.add("is-open");const p=v.play();p&&p.catch(()=>{})}else{b?.classList.remove("is-open");v.pause()}}),{threshold:.45});
+vids.forEach(v=>{pre.observe(v);io.observe(v)});
+/* el scroll es el play: al llegar a cada video se abre en pantalla completa (una vez por video) */
+const opened=new Set();let lastY=scrollY,down=true;addEventListener("scroll",()=>{down=scrollY>lastY;lastY=scrollY},{passive:true});
+const auto=new IntersectionObserver(es=>es.forEach(e=>{const b=e.target;
+  if(!e.isIntersecting||!down||opened.has(b)||document.getElementById("gs-intro")||document.querySelector("dialog[open]"))return;
+  opened.add(b);b.click();
+  const pl=document.getElementById("film-video");setTimeout(()=>{if(pl&&pl.paused){pl.muted=true;const p=pl.play();p&&p.catch(()=>{})}},350);
+}),{threshold:.85});
+document.querySelectorAll(".gs-vp[data-film]").forEach(b=>auto.observe(b));
+document.getElementById("film-dialog")?.addEventListener("close",()=>{const pl=document.getElementById("film-video");if(pl)pl.muted=false});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)vids.forEach(v=>v.pause())});
 })();
 /* Íconos de características: trazo dibujado por el scroll */
 document.querySelectorAll('[data-sp~="feat"] svg path,[data-sp~="feat"] svg circle,[data-sp~="feat"] svg rect,[data-sp~="feat"] svg line,[data-sp~="feat"] svg polyline').forEach(el=>el.setAttribute("pathLength","100"));
