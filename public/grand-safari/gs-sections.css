@@ -306,3 +306,4 @@
 .gsf-grid{padding-bottom:0}.gs-sanct.gsw .gsw-ground{margin-top:clamp(0px,1vw,10px)}
 @media(prefers-reduced-motion:reduce){.js-gsr .gsf-visual:not(.is-in) .gsf-comp{opacity:1;transform:none}}
 .gs-sanct.gsw .gsw-leaf.l{display:none}
+.gsr-num{text-shadow:0 1px 8px #000c}
