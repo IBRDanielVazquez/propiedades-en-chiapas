@@ -150,3 +150,65 @@
   .js-gsr .gs-reveal:not(.is-in) .gs-reveal-line>span{transform:none}
   .js-gsr .gsl-map{clip-path:none}
 }
+
+/* =====================================================================
+   GS-WILD — dirección "World Wild Life": marfil, lianas, tipografía rellena
+   con fotografía, palabras espaciadas, etiqueta kraft, aves y siluetas.
+   ===================================================================== */
+.gsw{position:relative;isolation:isolate;overflow:hidden;background:#f4ede0;color:#202b1a;text-align:center}
+.gsw:before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse 60% 45% at 25% 30%,#d9d6c866,transparent 70%),radial-gradient(ellipse 50% 40% at 80% 70%,#cfd3c255,transparent 70%),radial-gradient(ellipse at 50% 0%,#fffdf6,transparent 60%)}
+.gsw-vines{position:absolute;left:0;right:0;top:0;height:clamp(150px,22vw,280px);z-index:3;pointer-events:none;background:url('assets/vines.svg') center top / cover no-repeat}
+.gsw-leaf{position:absolute;top:-20px;z-index:4;width:clamp(150px,26vw,380px);aspect-ratio:558/720;pointer-events:none;background:url('assets/foliage-layer.webp') right top / contain no-repeat;transform:translate3d(0,var(--depth-y,0px),0)}
+.gsw-leaf.r{right:-14px}
+.gsw-leaf.l{left:-14px;transform:translate3d(0,var(--depth-y,0px),0) scaleX(-1)}
+.gsw-birds{position:absolute;z-index:2;width:clamp(150px,20vw,280px);aspect-ratio:300/160;background:url('assets/birds.svg') center / contain no-repeat;opacity:.9;animation:gswFly 9s ease-in-out infinite alternate;pointer-events:none}
+@keyframes gswFly{from{transform:translate3d(0,0,0)}to{transform:translate3d(-18px,-10px,0)}}
+.gsw-head{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:clamp(150px,19vw,240px) var(--gutter) clamp(30px,4vw,56px)}
+.gsw-spaced{font:400 clamp(20px,3vw,40px)/1 var(--sans);letter-spacing:.62em;margin-right:-.62em;text-transform:uppercase;color:#3d4a33}
+.gsw-fill{display:block;margin:.08em 0 0;font:700 min(var(--max,230px),calc(142vw / var(--n,6)))/.84 var(--sans);letter-spacing:-.035em;text-transform:uppercase;color:#202b1a;background:var(--img) center / cover no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 18px 22px #20301a26)}
+@supports not ((-webkit-background-clip:text) or (background-clip:text)){.gsw-fill{-webkit-text-fill-color:#202b1a;background:none}}
+.gsw-big{font:700 clamp(36px,6.4vw,92px)/1 var(--sans);letter-spacing:.34em;margin:.12em -.34em 0 0;text-transform:uppercase;color:#202b1a}
+.gsw-tagwrap{position:relative;height:0}
+.gsw-tag{position:absolute;left:50%;top:.35em;z-index:3;display:inline-flex;align-items:center;gap:10px;padding:9px 18px 9px 26px;font:700 clamp(13px,1.4vw,17px)/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#3a2a17;background:linear-gradient(160deg,#d6b98d,#c19a68);border-radius:3px 8px 8px 3px;box-shadow:0 8px 18px #3a2a1733;transform:translateX(-50%) rotate(8deg);transform-origin:center;white-space:nowrap}
+.gsw-tag:before{content:"";position:absolute;left:9px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#f4ede0;box-shadow:inset 0 1px 2px #0005}
+.gsw-tag:after{content:"";position:absolute;left:12px;top:50%;width:46px;height:1px;background:#8a6a3f;transform:rotate(-40deg) translate(-46px,-8px);transform-origin:left}
+.gsw-lead{max-width:44ch;margin:clamp(58px,6vw,80px) auto 0;font-size:clamp(17px,1.5vw,20px);line-height:1.6;color:#3d4436}
+.gsw .gs-play{margin-top:26px;color:#202b1a}
+.gsw .gs-play-ring{background:#202b1a;color:var(--gold);border-color:#202b1a}
+.gsw .gs-play-ring:before{border-color:#202b1a40}
+.gsw .gs-play small{color:#78562c}
+.gsw-ground{position:relative;z-index:1;height:clamp(120px,17vw,250px);margin-top:clamp(10px,2vw,30px);background:url('assets/silhouettes.webp') center bottom / auto 100% no-repeat}
+.gsw-ground:after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:#202b1a}
+/* revelado */
+.js-gsr .gsw-head:not(.is-in) .gsw-fill{clip-path:inset(0 100% 0 0)}
+.gsw-fill{transition:clip-path 1.6s cubic-bezier(.2,.7,.2,1)}
+.js-gsr .gsw-head:not(.is-in) .gsw-spaced,.js-gsr .gsw-head:not(.is-in) .gsw-big{opacity:0;letter-spacing:.2em}
+.gsw-spaced,.gsw-big{transition:opacity 1.2s .3s,letter-spacing 1.6s cubic-bezier(.2,.7,.2,1) .2s}
+.js-gsr .gsw-head:not(.is-in) .gsw-tag{opacity:0;transform:translateX(-50%) rotate(30deg)}
+.gsw-tag{transition:opacity .8s .9s,transform 1.2s cubic-bezier(.3,1.5,.5,1) .9s}
+
+/* Santuario: el suelo de las siluetas continúa en la galería de fauna */
+.gs-sanct.gsw{background:#f4ede0}
+.gs-sanct.gsw .gs-fauna{background:radial-gradient(ellipse at 85% 0%,#2a3d26 0%,transparent 55%),#202b1a}
+/* Amenidades en marfil */
+.gs-amen.gsw{padding-top:0;background:#f4ede0;text-align:left}
+.gs-amen.gsw .gsw-head{text-align:center}
+.gs-amen.gsw .gsr-headbar{display:flex;justify-content:flex-end;max-width:1440px;margin:0 auto 18px;padding-inline:var(--gutter)}
+/* Ubicación con tipografía rellena sobre verde */
+.gsl.gsw{background:radial-gradient(ellipse at 70% 20%,#3a4a2a 0%,transparent 55%),#1b2a1b;color:var(--cream);text-align:left}
+.gsl.gsw:before{display:none}
+.gsl.gsw .gsw-head{text-align:center;padding-top:clamp(130px,16vw,210px)}
+.gsl.gsw .gsw-spaced{color:#e9dcc0}
+.gsl.gsw .gsw-big{color:var(--gold)}
+.gsl.gsw .gsw-fill{filter:drop-shadow(0 18px 30px #0008)}
+.gsl.gsw .gsw-lead{color:#eadfc6}
+.gsl.gsw .gsw-birds{background-image:url('assets/birds-gold.svg')}
+@media(max-width:700px){
+  .gsw-spaced{letter-spacing:.45em;margin-right:-.45em}
+  .gsw-big{letter-spacing:.28em;margin-right:-.28em}
+  .gsw-head{padding-top:clamp(120px,36vw,170px)}
+  .gsw-leaf{width:44vw}
+  .gsw-tag{font-size:12px;letter-spacing:.14em;padding:8px 14px 8px 22px}
+  .gsw-ground{height:130px;background-size:auto 100%}
+}
+@media(prefers-reduced-motion:reduce){.gsw-birds{animation:none}.js-gsr .gsw-head:not(.is-in) .gsw-fill{clip-path:none}.js-gsr .gsw-head:not(.is-in) .gsw-spaced,.js-gsr .gsw-head:not(.is-in) .gsw-big,.js-gsr .gsw-head:not(.is-in) .gsw-tag{opacity:1}}

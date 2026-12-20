@@ -47,7 +47,7 @@ document.querySelectorAll("[data-gsr]").forEach(root=>{
 });
 
 /* ---- Revelados (titulares con máscara, croquis) ---- */
-const targets=document.querySelectorAll(".gs-reveal,.gsl-map");
+const targets=document.querySelectorAll(".gs-reveal,.gsl-map,.gsw-head");
 if("IntersectionObserver" in window&&!reduced.matches){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("is-in");io.unobserve(e.target)}}),{threshold:.18});
   targets.forEach(t=>io.observe(t));
