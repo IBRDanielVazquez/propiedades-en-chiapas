@@ -561,3 +561,9 @@ html.gsi-lock .gs-wa{opacity:0}
 .gs-pin2-stick .gsr-card{aspect-ratio:auto;height:100%}
 .gs-pin2-stick .gsr-progress{flex:none;margin-top:0}
 @media(min-width:701px){.gs-pin2-stick .gsr-rail{grid-auto-columns:min(560px,calc((100svh - 84px - 90px)*.78))}}
+/* v19: tarjetas de galería con su tamaño original (sin recortar de más), centradas mientras están fijas */
+.gs-pin2-stick{justify-content:center}
+.gs-pin2-stick .gsr-rail{flex:none;grid-auto-rows:auto;grid-auto-columns:clamp(260px,31vw,460px)}
+.gs-pin2-stick .gsr-card{aspect-ratio:4/5;height:auto}
+@media(max-width:700px){.gs-pin2-stick .gsr-rail{grid-auto-columns:86vw}}
+@media(min-width:701px){.gs-pin2-stick .gsr-rail{grid-auto-columns:clamp(260px,min(31vw,calc((100svh - 84px - 110px)*.8)),460px)}}

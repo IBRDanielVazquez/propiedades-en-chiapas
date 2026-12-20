@@ -59,15 +59,6 @@ const load=v=>{if(v.dataset.src){v.src=v.dataset.src;v.removeAttribute("data-src
 const pre=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){load(e.target);pre.unobserve(e.target)}}),{rootMargin:"600px 0px"});
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target,b=v.closest(".gs-vp");if(e.isIntersecting){load(v);b?.classList.add("is-open");const p=v.play();p&&p.catch(()=>{})}else{b?.classList.remove("is-open");v.pause()}}),{threshold:.45});
 vids.forEach(v=>{pre.observe(v);io.observe(v)});
-/* el scroll es el play: al llegar a cada video se abre en pantalla completa (una vez por video) */
-const opened=new Set();let lastY=scrollY,down=true;addEventListener("scroll",()=>{down=scrollY>lastY;lastY=scrollY},{passive:true});
-const auto=new IntersectionObserver(es=>es.forEach(e=>{const b=e.target;
-  if(!e.isIntersecting||!down||opened.has(b)||document.getElementById("gs-intro")||document.querySelector("dialog[open]"))return;
-  opened.add(b);b.click();
-  const pl=document.getElementById("film-video");setTimeout(()=>{if(pl&&pl.paused){pl.muted=true;const p=pl.play();p&&p.catch(()=>{})}},350);
-}),{threshold:.85});
-document.querySelectorAll(".gs-vp[data-film]").forEach(b=>auto.observe(b));
-document.getElementById("film-dialog")?.addEventListener("close",()=>{const pl=document.getElementById("film-video");if(pl)pl.muted=false});
 document.addEventListener("visibilitychange",()=>{if(document.hidden)vids.forEach(v=>v.pause())});
 })();
 /* Íconos de características: trazo dibujado por el scroll */
