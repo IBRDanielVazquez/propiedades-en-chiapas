@@ -15,6 +15,6 @@
    setTimeout(()=>el.remove(),reduced?450:2100);
    document.querySelector("#inicio .hero-content")?.animate?.([{opacity:0,transform:"translateY(30px) scale(.98)"},{opacity:1,transform:"none"}],{duration:reduced?0:1400,delay:reduced?0:700,easing:"cubic-bezier(.2,.7,.2,1)",fill:"backwards"});
  }
- el.addEventListener("click",open);
+ ["pointerdown","touchstart","click"].forEach(t=>el.addEventListener(t,e=>{if(e.type!=="click")e.preventDefault();open()},{passive:false}));
  document.addEventListener("keydown",e=>{if(!opened&&["Enter"," ","Escape"].includes(e.key)){e.preventDefault();open()}});
 })();

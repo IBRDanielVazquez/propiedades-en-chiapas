@@ -53,3 +53,5 @@ html.gsi-lock,html.gsi-lock body{overflow:hidden}
   .gsi.is-open .gsi-door.l,.gsi.is-open .gsi-door.r{transform:none}
 }
 .gsi-btn:focus{outline:none}.gsi-btn:focus-visible .gsi-ring{outline:3px solid #fff;outline-offset:6px}
+
+.gsi,.gsi *{touch-action:none;-webkit-user-select:none;user-select:none}
