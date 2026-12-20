@@ -78,6 +78,7 @@
    high();zoom=Math.max(2.1,zoom);
    tx=-(point.x-.5)*baseW*zoom;ty=-(point.y-.5)*baseH*zoom;
    paint();
+   if(!dialog.open){const r=canvas.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight){const t=innerWidth<=800?panel:canvas;scrollTo({top:t.getBoundingClientRect().top+scrollY-78,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}
    const title=Object.assign(document.createElement("strong"),{textContent:point.name});
    const desc=Object.assign(document.createElement("p"),{textContent:id==="d"?"Área indicada en el plano del brochure.":"Ubicación proyectada, identificada en el brochure original."});
    el("mp-selection").replaceChildren(title,desc);
