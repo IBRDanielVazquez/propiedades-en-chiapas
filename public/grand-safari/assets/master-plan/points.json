@@ -1,0 +1,111 @@
+{
+  "source": "Brochure_original.pdf",
+  "page": 5,
+  "imageXref": 262,
+  "imageSize": [
+    1492,
+    2673
+  ],
+  "crop": [
+    0,
+    390,
+    1120,
+    2110
+  ],
+  "design": "Fuente raster; trazados viales, lotes y vegetación no son editables como vectores",
+  "points": [
+    {
+      "id": "a",
+      "label": "Santuario",
+      "x": 0.3361528,
+      "y": 0.0994176,
+      "pdfPage": 5,
+      "pdfCenter": [
+        95.6373,
+        153.41301
+      ],
+      "status": "Referencia proyectada del brochure"
+    },
+    {
+      "id": "b",
+      "label": "Estacionamiento",
+      "x": 0.2377358,
+      "y": 0.1287544,
+      "pdfPage": 5,
+      "pdfCenter": [
+        69.1826,
+        168.2702
+      ],
+      "status": "Referencia proyectada del brochure"
+    },
+    {
+      "id": "c",
+      "label": "Áreas verdes",
+      "x": 0.331363,
+      "y": 0.1597933,
+      "pdfPage": 5,
+      "pdfCenter": [
+        94.3498,
+        183.98941
+      ],
+      "status": "Referencia proyectada del brochure"
+    },
+    {
+      "id": "d",
+      "label": "Lotes campestres",
+      "x": 0.4737194,
+      "y": 0.4638473,
+      "pdfPage": 5,
+      "pdfCenter": [
+        132.6155,
+        337.97308
+      ],
+      "status": "Área de lotes indicada en el brochure"
+    },
+    {
+      "id": "e",
+      "label": "Parque infantil",
+      "x": 0.4953926,
+      "y": 0.2212293,
+      "pdfPage": 5,
+      "pdfCenter": [
+        138.4413,
+        215.10278
+      ],
+      "status": "Referencia proyectada del brochure"
+    },
+    {
+      "id": "f",
+      "label": "Minigolf",
+      "x": 0.5908639,
+      "y": 0.3334581,
+      "pdfPage": 5,
+      "pdfCenter": [
+        164.1042,
+        271.93939
+      ],
+      "status": "Referencia proyectada del brochure"
+    },
+    {
+      "id": "g",
+      "label": "Granja interactiva",
+      "x": 0.2354739,
+      "y": 0.18687,
+      "pdfPage": 5,
+      "pdfCenter": [
+        68.5746,
+        197.702
+      ],
+      "status": "Referencia proyectada del brochure"
+    }
+  ],
+  "orientation": {
+    "top": "E",
+    "right": "S",
+    "bottom": "O",
+    "left": "N"
+  },
+  "phaseOverlay": "phase-original.svg",
+  "inventory": false,
+  "blockNumbersAvailable": false
+}
