@@ -350,3 +350,46 @@
 #plan-dialog.mp-dialog,#plan-dialog .mp-dialog-head{background:#f3ede0;color:#202b1a}
 #plan-dialog .mp-dialog-close{color:#202b1a;border-color:#202b1a55}
 #plan-dialog .mp-canvas{background:#f3ede0}
+
+/* ===== Vista previa de video (sin enlaces: el video mismo invita a tocar) ===== */
+.gs-vp{position:relative;display:block;width:100%;padding:0;overflow:hidden;background:#101a11;border-radius:4px;cursor:pointer;isolation:isolate;box-shadow:0 24px 50px #0b130b40}
+.gs-vp video{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.gs-vp:hover video{transform:scale(1.07)}
+.gs-vp-shade{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#0b130b33,#0b130b8c 85%),linear-gradient(0deg,#0b130bcc,transparent 45%);transition:opacity .5s}
+.gs-vp:hover .gs-vp-shade{opacity:.7}
+.gs-vp-play{position:absolute;left:50%;top:50%;z-index:2;width:clamp(58px,7vw,84px);height:clamp(58px,7vw,84px);margin:calc(clamp(58px,7vw,84px)/-2) 0 0 calc(clamp(58px,7vw,84px)/-2);border-radius:50%;display:grid;place-items:center;background:#f3e4cbe6;color:#16210f;box-shadow:0 10px 30px #0008;transition:transform .4s cubic-bezier(.3,1.6,.5,1),background .3s}
+.gs-vp-play:before{content:"";position:absolute;inset:-9px;border-radius:50%;border:1.5px solid #f3e4cbaa;animation:gsPulse 2.4s ease-out infinite}
+.gs-vp-play svg{width:38%;height:38%;margin-left:8%}
+.gs-vp:hover .gs-vp-play,.gs-vp:focus-visible .gs-vp-play{transform:scale(1.1);background:var(--gold)}
+.gs-vp-label{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;text-align:left;font:700 12px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#fff;text-shadow:0 1px 8px #000}
+.gs-vp-wide{aspect-ratio:16/9}
+.gs-vp.gsp-real{position:absolute;aspect-ratio:1;border-radius:50%;border:5px solid #f6f1e6;box-shadow:0 14px 30px #202b1a55}
+.gs-vp.gsp-real .gs-vp-play{width:46px;height:46px;margin:-23px 0 0 -23px}
+.gs-vp.gsp-real .gs-vp-play:before{inset:-6px}
+.gs-vp.gsp-real .gs-vp-label{left:0;right:0;bottom:14%;text-align:center;font-size:10px}
+.gsf-vp{margin-top:26px;max-width:480px}
+.gs-film{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.gs-film-vp{max-width:none}
+.gsl-real.gs-vp{aspect-ratio:16/10}
+.closing-image video{width:100%;height:100%;object-fit:cover}
+.gs-closing-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;text-transform:uppercase}
+.gs-arr{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#16210f;color:var(--gold)}
+.gs-arr svg{width:18px;height:18px}
+@media(max-width:900px){.gs-film{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.gs-vp-play:before{animation:none}}
+/* Master plan v2: recorte limpio, sombra larga de render y leyenda tipo placa */
+#master-plan #mp-image{filter:drop-shadow(38px 30px 16px #3b47302e) drop-shadow(14px 12px 6px #3b473038) saturate(1.05)}
+#master-plan .mp-canvas{background:#faf8f3}
+#master-plan .mp-landscape{opacity:.75}
+#master-plan .mp-compass{width:78px;height:78px;filter:brightness(.25) drop-shadow(0 2px 4px #0002);opacity:.85}
+#master-plan .mp-panel{background:linear-gradient(165deg,#ece6d8,#ddd5c4);color:#1f261b;box-shadow:inset 0 0 0 1px #b9ae96,0 20px 40px #2b2a1f22}
+#master-plan .mp-panel .eyebrow{color:#6b5a3c}
+#master-plan .mp-panel h3{font:700 clamp(30px,2.6vw,40px)/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:#1f261b}
+#master-plan .mp-panel h3:after{content:"";display:block;width:64px;height:3px;margin-top:10px;background:#1f261b}
+#master-plan .mp-legend-item{color:#1f261b;border-color:#1f261b22;font:600 15px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase}
+#master-plan .mp-letter{background:#1f261b;color:#ece6d8;border-color:#1f261b}
+#master-plan .mp-legend-item[aria-pressed="true"],#master-plan .mp-legend-item:hover{background:#1f261b10}
+#master-plan .mp-panel p,#master-plan .mp-panel small{color:#4b4436}
+#master-plan .mp-marker span{background:#1f261b;color:#f3e4cb;border:2px solid #f3e4cb;box-shadow:0 6px 14px #0006}
+#master-plan .mp-landscape{opacity:.28}
+#master-plan .mp-panel a{color:#5b4a2c;border-color:#5b4a2c66}

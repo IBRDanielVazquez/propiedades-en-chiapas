@@ -70,3 +70,12 @@ if(dlg){
 /* Master plan: revelado al entrar */
 (()=>{const s=document.getElementById("master-plan");if(!s)return;if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches){s.classList.add("mp-in");return}
 const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){s.classList.add("mp-in");io.disconnect()}},{threshold:.2});io.observe(s)})();
+/* Vistas previas de video: cargan y se reproducen en silencio solo cuando están en pantalla */
+(()=>{const vids=[...document.querySelectorAll(".gs-vp video,video.gs-bgvid")];if(!vids.length)return;
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const load=v=>{if(v.dataset.src){v.src=v.dataset.src;v.removeAttribute("data-src")}};
+if(reduced||!("IntersectionObserver" in window))return;
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){load(v);v.muted=true;const p=v.play();p&&p.catch(()=>{})}else if(!v.paused)v.pause()}),{rootMargin:"150px 0px",threshold:.15});
+vids.forEach(v=>io.observe(v));
+document.addEventListener("visibilitychange",()=>{if(document.hidden)vids.forEach(v=>v.pause())});
+})();
