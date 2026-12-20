@@ -554,3 +554,10 @@ html.gsi-lock .gs-wa{opacity:0}
 @media(prefers-reduced-motion:reduce){.gs-vp:not(.gsp-real),.gs-vp.gsp-real{clip-path:none;scale:1;transition:none}}
 /* v17: galerías sin fijar (sin huecos) */
 .gs-drive{scroll-snap-type:none!important;overflow-x:hidden!important;scroll-behavior:auto!important}
+/* v18: galerías fijas a pantalla completa, tarjeta por tarjeta */
+.gs-pin2{position:relative}
+.gs-pin2-stick{position:sticky;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:12px 0 14px;overflow:hidden}
+.gs-pin2-stick .gsr-rail{flex:1;min-height:0;width:100%;max-width:none;grid-auto-rows:100%;grid-auto-columns:84vw;padding-block:0}
+.gs-pin2-stick .gsr-card{aspect-ratio:auto;height:100%}
+.gs-pin2-stick .gsr-progress{flex:none;margin-top:0}
+@media(min-width:701px){.gs-pin2-stick .gsr-rail{grid-auto-columns:min(560px,calc((100svh - 84px - 90px)*.78))}}

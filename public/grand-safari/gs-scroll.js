@@ -25,25 +25,31 @@ addEventListener("scroll",go,{passive:true});addEventListener("resize",go);
 reduced.addEventListener?.("change",go);
 go();
 })();
-/* Galerías (amenidades y fauna): el scroll vertical las recorre de lado, avanza y retrocede. Sin fijar la sección: no deja espacios en blanco. */
+/* Galerías (amenidades y fauna): se fijan a pantalla completa justo cuando llegan arriba y el scroll vertical
+   pasa las tarjetas una por una, despacio; al terminar, la página sigue. Avanza y retrocede. */
 (()=>{
 "use strict";
 if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
 const head=()=>document.querySelector(".header")?.offsetHeight||68;
-function drive(root){
-  const rail=root?.querySelector(".gsr-rail");if(!rail)return;
-  rail.classList.add("gs-drive");let ticking=false,max=0,step=0;
-  const n=rail.querySelectorAll(".gsr-card").length;
-  function measure(){max=Math.max(0,rail.scrollWidth-rail.clientWidth);step=max/Math.max(1,n-1);go()}
-  function frame(){ticking=false;const r=rail.getBoundingClientRect(),vh=innerHeight,h0=head();
-    const start=vh*.92,end=h0+8;const t=Math.min(1,Math.max(0,(start-r.top)/(start-end)));
-    const e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;rail.scrollLeft=e*max}
+function pin(rail,host){
+  if(!rail)return;
+  const wrap=document.createElement("div");wrap.className="gs-pin2";
+  const stick=document.createElement("div");stick.className="gs-pin2-stick";
+  const prog=rail.nextElementSibling?.classList.contains("gsr-progress")?rail.nextElementSibling:null;
+  rail.parentNode.insertBefore(wrap,rail);wrap.appendChild(stick);stick.appendChild(rail);if(prog)stick.appendChild(prog);
+  host?.classList.add("gs-pin-host");rail.classList.add("gs-drive");
+  const n=rail.querySelectorAll(".gsr-card").length;let max=0,len=0,ticking=false;
+  function measure(){const h=head();stick.style.top=h+"px";stick.style.height=(innerHeight-h)+"px";
+    max=Math.max(0,rail.scrollWidth-rail.clientWidth);len=Math.max(1,(n-1)*innerHeight*.75);
+    wrap.style.height=(innerHeight-h+len)+"px";go()}
+  function frame(){ticking=false;const t=-(wrap.getBoundingClientRect().top-head());const pr=Math.min(1,Math.max(0,t/len));rail.scrollLeft=pr*max}
   const go=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}};
   addEventListener("scroll",go,{passive:true});addEventListener("resize",measure);addEventListener("load",measure);
-  root.querySelectorAll("[data-gsr-prev],[data-gsr-next]").forEach(b=>b.addEventListener("click",e=>{e.stopImmediatePropagation();e.preventDefault();const r=rail.getBoundingClientRect(),span=innerHeight*.92-head()-8;scrollBy({top:(b.hasAttribute("data-gsr-next")?1:-1)*span/Math.max(1,n-1),behavior:"smooth"})},true));
+  (host||document).querySelectorAll("[data-gsr-prev],[data-gsr-next]").forEach(b=>b.addEventListener("click",e=>{e.stopImmediatePropagation();e.preventDefault();scrollBy({top:(b.hasAttribute("data-gsr-next")?1:-1)*len/Math.max(1,n-1),behavior:"smooth"})},true));
   measure();setTimeout(measure,1200);
 }
-drive(document.querySelector(".gs-sanct .gs-fauna"));drive(document.querySelector(".gs-amen"));
+const sanct=document.querySelector(".gs-sanct");pin(sanct?.querySelector(".gs-fauna .gsr-rail"),sanct);
+const amen=document.querySelector(".gs-amen");pin(amen?.querySelector(".gsr-rail"),amen);
 })();
 /* Videos: al llegar con el scroll, la vista previa se abre y se reproduce sola (en silencio); al salir se pausa. */
 (()=>{
