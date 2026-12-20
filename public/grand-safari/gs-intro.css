@@ -1,0 +1,55 @@
+/* GS-INTRO — invitación que se abre como el pórtico de Grand Safari */
+html.gsi-lock,html.gsi-lock body{overflow:hidden}
+.gsi{position:fixed;inset:0;z-index:200;display:grid;place-items:center;perspective:1600px;background:#0c140d;color:var(--cream);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gsi[hidden]{display:none}
+.gsi-door{position:absolute;top:0;bottom:0;width:50.2%;overflow:hidden;transition:transform 1.9s cubic-bezier(.7,0,.2,1),filter 1.9s;will-change:transform}
+.gsi-door.l{left:0;transform-origin:left center}
+.gsi-door.r{right:0;transform-origin:right center}
+.gsi-door img{position:absolute;top:0;height:100%;width:200%;max-width:none;object-fit:cover;object-position:50% 38%;transform:scale(1.08);animation:gsiBreath 14s ease-in-out infinite alternate}
+.gsi-door.l img{left:0}
+.gsi-door.r img{right:0}
+@keyframes gsiBreath{to{transform:scale(1.16)}}
+.gsi-door:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0c140dcc,#0c140d55 35%,#0c140d99 70%,#0c140df0)}
+.gsi-door.l:before,.gsi-door.r:before{content:"";position:absolute;top:0;bottom:0;width:3px;z-index:2;background:linear-gradient(180deg,transparent,#d6bd84,transparent);opacity:.8}
+.gsi-door.l:before{right:0}.gsi-door.r:before{left:0}
+.gsi-leaf{position:absolute;z-index:3;width:clamp(170px,30vw,420px);aspect-ratio:558/720;background:url('assets/foliage-layer.webp') right top / contain no-repeat;pointer-events:none;transition:transform 1.6s cubic-bezier(.7,0,.2,1),opacity 1.2s}
+.gsi-leaf.tr{top:-30px;right:-30px}
+.gsi-leaf.tl{top:-30px;left:-30px;transform:scaleX(-1)}
+.gsi-leaf.br{bottom:-40px;right:-30px;transform:scaleY(-1)}
+.gsi-leaf.bl{bottom:-40px;left:-30px;transform:scale(-1,-1)}
+.gsi-content{position:relative;z-index:4;text-align:center;padding:24px;max-width:640px;transition:opacity .8s,transform 1.2s cubic-bezier(.6,0,.2,1),filter .8s}
+.gsi-logo{width:clamp(120px,22vw,170px);height:auto;margin:0 auto 22px;border-radius:50%;box-shadow:0 0 0 1px #d6bd8466,0 0 60px #d6bd8455,0 20px 50px #000a;animation:gsiGlow 3.2s ease-in-out infinite}
+@keyframes gsiGlow{50%{box-shadow:0 0 0 1px #d6bd84aa,0 0 90px #d6bd8488,0 20px 50px #000a}}
+.gsi-eyebrow{font:700 12px/1.4 var(--sans);letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-right:-.4em}
+.gsi-title{margin:14px 0 0;font:400 clamp(52px,9vw,110px)/.9 var(--serif);letter-spacing:-.03em;color:#fff6e2;text-shadow:0 6px 40px #000}
+.gsi-title i{display:block;font-size:.42em;letter-spacing:.32em;margin-right:-.32em;font-style:normal;font-family:var(--sans);font-weight:700;color:var(--gold);margin-top:.5em;text-transform:uppercase}
+.gsi-line{width:120px;height:1px;margin:24px auto;background:linear-gradient(90deg,transparent,#d6bd84,transparent)}
+.gsi-tag{font:italic 400 clamp(20px,2.4vw,28px)/1.3 var(--serif);color:#f1e3c3}
+.gsi-btn{margin-top:34px;display:inline-flex;align-items:center;gap:16px;padding:0;color:var(--cream);font:700 15px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.gsi-ring{position:relative;width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#e7d09a,#c49b5c);color:#162016;box-shadow:0 10px 30px #0009}
+.gsi-ring:before,.gsi-ring:after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1px solid #d6bd84;animation:gsiPulse 2.4s ease-out infinite}
+.gsi-ring:after{animation-delay:1.2s}
+@keyframes gsiPulse{from{transform:scale(.85);opacity:1}to{transform:scale(1.55);opacity:0}}
+.gsi-ring svg{width:28px;height:28px}
+.gsi-hint{display:block;margin-top:16px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#d6bd84aa}
+.gsi-birds{position:absolute;z-index:3;top:16%;right:14%;width:clamp(130px,16vw,220px);aspect-ratio:300/160;background:url('assets/birds-gold.svg') center/contain no-repeat;animation:gswFly 8s ease-in-out infinite alternate;opacity:.85}
+/* entrada inicial */
+.gsi .gsi-content>*{opacity:0;transform:translateY(18px);animation:gsiIn 1s cubic-bezier(.2,.7,.2,1) forwards}
+.gsi .gsi-content>*:nth-child(1){animation-delay:.2s}.gsi .gsi-content>*:nth-child(2){animation-delay:.45s}.gsi .gsi-content>*:nth-child(3){animation-delay:.7s}.gsi .gsi-content>*:nth-child(4){animation-delay:.85s}.gsi .gsi-content>*:nth-child(5){animation-delay:1s}.gsi .gsi-content>*:nth-child(6){animation-delay:1.2s}
+@keyframes gsiIn{to{opacity:1;transform:none}}
+/* apertura */
+.gsi.is-open{pointer-events:none;background:transparent;transition:background 1.2s .6s}
+.gsi.is-open .gsi-content{opacity:0;transform:scale(1.25);filter:blur(6px)}
+.gsi.is-open .gsi-door.l{transform:translateX(-104%) rotateY(28deg);filter:brightness(.6)}
+.gsi.is-open .gsi-door.r{transform:translateX(104%) rotateY(-28deg);filter:brightness(.6)}
+.gsi.is-open .gsi-leaf.tr,.gsi.is-open .gsi-leaf.br{transform:translate(60%,0) rotate(18deg);opacity:0}
+.gsi.is-open .gsi-leaf.tl{transform:scaleX(-1) translate(60%,0) rotate(18deg);opacity:0}
+.gsi.is-open .gsi-leaf.bl{transform:scale(-1,-1) translate(60%,0);opacity:0}
+.gsi.is-open .gsi-birds{opacity:0;transition:opacity .6s}
+@media(prefers-reduced-motion:reduce){
+  .gsi-door img,.gsi-logo,.gsi-ring:before,.gsi-ring:after,.gsi-birds{animation:none}
+  .gsi .gsi-content>*{opacity:1;transform:none;animation:none}
+  .gsi.is-open{opacity:0;transition:opacity .4s}
+  .gsi.is-open .gsi-door.l,.gsi.is-open .gsi-door.r{transform:none}
+}
+.gsi-btn:focus{outline:none}.gsi-btn:focus-visible .gsi-ring{outline:3px solid #fff;outline-offset:6px}

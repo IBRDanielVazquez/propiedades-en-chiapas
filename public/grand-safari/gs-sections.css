@@ -308,3 +308,45 @@
 .gs-sanct.gsw .gsw-leaf.l{display:none}
 .gsr-num{text-shadow:0 1px 8px #000c}
 .gsp-real img{object-position:50% 40%}
+
+/* ===== GS-MASTER PLAN — paisaje cenital sobre marfil (estilo render de paisajismo) ===== */
+#master-plan.mp-section{background:#f6f1e6;color:#202b1a}
+#master-plan .mp-ambient{background:radial-gradient(ellipse 60% 50% at 30% 40%,#e3e6d4,transparent 70%),radial-gradient(ellipse at 90% 10%,#fffdf6,transparent 60%),#f6f1e6}
+#master-plan .eyebrow{color:#78562c}
+#master-plan h2{color:#202b1a}
+#master-plan h2 i{color:#5b7a3c}
+#master-plan .intro{color:#4b4436}
+#master-plan .mp-experience{border-color:#202b1a22}
+#master-plan .mp-canvas{background:#f3ede0;box-shadow:inset 0 0 0 1px #202b1a14}
+#master-plan .mp-landscape{inset:-10%;background:
+  radial-gradient(circle at 18% 22%,#2a3d2026 0 6%,transparent 14%),
+  radial-gradient(circle at 82% 30%,#2a3d201f 0 8%,transparent 16%),
+  radial-gradient(circle at 70% 82%,#2a3d2024 0 7%,transparent 15%),
+  radial-gradient(circle at 25% 78%,#2a3d201c 0 9%,transparent 17%),
+  radial-gradient(ellipse 70% 60% at 50% 45%,#fffdf5,transparent 70%);
+  animation:mpDapple 18s ease-in-out infinite alternate}
+@keyframes mpDapple{to{transform:translate3d(2%,-1.5%,0) scale(1.04)}}
+#master-plan #mp-image{filter:drop-shadow(26px 34px 26px #2b3a2457) drop-shadow(6px 8px 6px #2b3a2440)}
+#master-plan .mp-compass{filter:brightness(.32) drop-shadow(0 2px 6px #0002)}
+#master-plan .mp-tools,#master-plan .mp-gestures,#master-plan .mp-scale{background:#202b1ae6;border-color:#202b1a}
+#master-plan .mp-panel{background:linear-gradient(150deg,#254221,#1b2a1b 70%);color:var(--cream);border-radius:0}
+#master-plan .mp-cta{border-top-color:#202b1a22}
+#master-plan .mp-cta p{color:#4b4436}
+/* Revelado cinematográfico del plano */
+.js-gsr #master-plan:not(.mp-in) #mp-image{clip-path:circle(0% at 45% 30%);opacity:0}
+#master-plan #mp-image{transition:clip-path 2.2s cubic-bezier(.6,0,.2,1),opacity .8s}
+.js-gsr #master-plan:not(.mp-in) .mp-marker{opacity:0;transform:translate(-50%,-50%) scale(0)}
+#master-plan.mp-in .mp-marker{animation:mpPop .7s cubic-bezier(.3,1.6,.5,1) backwards}
+#master-plan.mp-in .mp-marker:nth-child(1){animation-delay:1.4s}#master-plan.mp-in .mp-marker:nth-child(2){animation-delay:1.55s}#master-plan.mp-in .mp-marker:nth-child(3){animation-delay:1.7s}#master-plan.mp-in .mp-marker:nth-child(4){animation-delay:1.85s}#master-plan.mp-in .mp-marker:nth-child(5){animation-delay:2s}#master-plan.mp-in .mp-marker:nth-child(6){animation-delay:2.15s}#master-plan.mp-in .mp-marker:nth-child(7){animation-delay:2.3s}
+@keyframes mpPop{from{opacity:0;transform:translate(-50%,-50%) scale(0)}}
+#master-plan .mp-marker span{position:relative}
+#master-plan .mp-marker span:after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px solid #d6bd84;animation:mpRing 2.6s ease-out infinite;pointer-events:none}
+@keyframes mpRing{from{transform:scale(.8);opacity:.9}to{transform:scale(1.7);opacity:0}}
+.js-gsr #master-plan:not(.mp-in) .mp-legend-item{opacity:0;transform:translateX(16px)}
+#master-plan .mp-legend-item{transition:opacity .6s,transform .6s}
+#master-plan.mp-in .mp-legend-item:nth-child(2){transition-delay:.08s}#master-plan.mp-in .mp-legend-item:nth-child(3){transition-delay:.16s}#master-plan.mp-in .mp-legend-item:nth-child(4){transition-delay:.24s}#master-plan.mp-in .mp-legend-item:nth-child(5){transition-delay:.32s}#master-plan.mp-in .mp-legend-item:nth-child(6){transition-delay:.4s}#master-plan.mp-in .mp-legend-item:nth-child(7){transition-delay:.48s}
+@media(prefers-reduced-motion:reduce){#master-plan .mp-landscape,#master-plan .mp-marker span:after{animation:none}.js-gsr #master-plan:not(.mp-in) #mp-image{clip-path:none;opacity:1}.js-gsr #master-plan:not(.mp-in) .mp-legend-item{opacity:1;transform:none}}
+#master-plan .mp-world>img{background:transparent}
+#plan-dialog.mp-dialog,#plan-dialog .mp-dialog-head{background:#f3ede0;color:#202b1a}
+#plan-dialog .mp-dialog-close{color:#202b1a;border-color:#202b1a55}
+#plan-dialog .mp-canvas{background:#f3ede0}

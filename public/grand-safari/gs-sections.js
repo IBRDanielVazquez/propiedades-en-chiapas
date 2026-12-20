@@ -67,3 +67,6 @@ if(dlg){
   const up=()=>{down=null;pan.style.cursor=""};pan.addEventListener("pointerup",up);pan.addEventListener("pointercancel",up);
 }
 })();
+/* Master plan: revelado al entrar */
+(()=>{const s=document.getElementById("master-plan");if(!s)return;if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches){s.classList.add("mp-in");return}
+const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){s.classList.add("mp-in");io.disconnect()}},{threshold:.2});io.observe(s)})();
