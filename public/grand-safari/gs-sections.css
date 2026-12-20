@@ -567,3 +567,12 @@ html.gsi-lock .gs-wa{opacity:0}
 .gs-pin2-stick .gsr-card{aspect-ratio:4/5;height:auto}
 @media(max-width:700px){.gs-pin2-stick .gsr-rail{grid-auto-columns:86vw}}
 @media(min-width:701px){.gs-pin2-stick .gsr-rail{grid-auto-columns:clamp(260px,min(31vw,calc((100svh - 84px - 110px)*.8)),460px)}}
+/* v20: sin hueco antes de las galerías; contador arriba y siluetas como remate */
+.gs-pin2-stick{justify-content:flex-start;padding-top:12px}
+.gs-pin2-stick>.gsr-nav{flex:none;align-self:stretch;display:flex;align-items:center;gap:12px;margin:0;padding-inline:var(--gutter)}
+.gs-pin2-stick>.gsr-nav:before{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold));opacity:.7;order:0}
+.gs-pin2-stick>.gsr-nav .gsr-count{order:1}
+.gs-pin2-stick>.gsr-nav .gsr-btn{order:2}
+.gs-pin2-stick:after{content:"";flex:1 1 auto;min-height:40px;margin-top:6px;background:url(assets/silhouettes.webp) center bottom/auto min(90%,150px) repeat-x;opacity:.16;pointer-events:none}
+.gs-sanct .gs-pin2-stick:after{filter:invert(1) sepia(1) saturate(1.5) hue-rotate(5deg);opacity:.14}
+.gs-amen .gsr-headbar{margin:0}

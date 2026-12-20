@@ -38,6 +38,7 @@ function pin(rail,host){
   const prog=rail.nextElementSibling?.classList.contains("gsr-progress")?rail.nextElementSibling:null;
   rail.parentNode.insertBefore(wrap,rail);wrap.appendChild(stick);stick.appendChild(rail);if(prog)stick.appendChild(prog);
   host?.classList.add("gs-pin-host");rail.classList.add("gs-drive");
+  const nav=(rail.closest("[data-gsr]")||host)?.querySelector(".gsr-nav");if(nav){const hb=nav.parentElement;stick.insertBefore(nav,rail);if(hb&&hb.classList.contains("gsr-headbar")&&!hb.children.length)hb.style.display="none"}
   const n=rail.querySelectorAll(".gsr-card").length;let max=0,len=0,ticking=false;
   function measure(){const h=head();stick.style.top=h+"px";stick.style.height=(innerHeight-h)+"px";
     max=Math.max(0,rail.scrollWidth-rail.clientWidth);len=Math.max(1,(n-1)*innerHeight*.75);
