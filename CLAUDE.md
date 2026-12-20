@@ -16,6 +16,13 @@ PROYECTO / PASO ACTUAL / OBJETIVO DEL PASO / HERRAMIENTA USADA / PROMPT USADO / 
 - Deploy: **siempre `git push origin main`** (Vercel conectado al repo). Nunca `npx vercel --prod` ni FTP directo — hay scripts legacy de FTP (`deploy_chiapas.js`, `ftp_5_images.js`, etc.) que son de una migración vieja desde Hostinger, no el flujo actual.
 - Repo local: este mismo directorio. Repo remoto: GitHub `IBRDanielVazquez/propiedades-en-chiapas` (el MCP de GitHub de esta sesión no tenía credenciales válidas al 2026-09-04 — verificar).
 
+## ⚠️ Cambio de hosting — 2026-12-20
+
+- **El dominio ya NO lo sirve Vercel.** El 2026-12-20 Daniel cambió los nameservers en Namecheap (registrador) a Hostinger (`ns1/ns2.dns-parking.com`). Producción = `public_html` de Hostinger (cuenta u169590082), con CDN de Hostinger y SSL hssl activo. La zona DNS vive en Hostinger (MX, DKIM de SES/Mailchimp, etc.).
+- `git push origin main` **ya no publica en vivo** (Vercel sigue construyendo, pero el dominio no apunta ahí). Para publicar: subir a `public_html` de Hostinger (Hostinger MCP / `hostinger up` / zip + unzip). Mantener el repo sincronizado igualmente.
+- `.htaccess` de Hostinger replica `vercel.json` (redirects, cabeceras, rutas de la SPA, API en PHP en `api/`).
+- Landing **Grand Safari** en `/grand-safari/` (estática en `public/grand-safari/`, y en Hostinger `public_html/grand-safari/`). Versión vigente: dirección "wild" (rama `grand-safari-wild`).
+
 ## Regla no negociable de marca (de `.agents/AGENTS.md`)
 
 Prohibido modificar, "mejorar" o interpretar los colores/fuentes del sistema IBR bajo cualquier circunstancia:
