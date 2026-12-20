@@ -1,14 +1,11 @@
 /* GS-INTRO: se muestra una vez por sesión; se abre con clic, Enter, Espacio o Escape. */
 (()=>{
  const el=document.getElementById("gs-intro"); if(!el)return;
- let seen=false; try{seen=sessionStorage.getItem("gs-intro")==="1"}catch(e){}
- if(seen){el.remove();return}
  const root=document.documentElement; root.classList.add("gsi-lock");
  const btn=el.querySelector(".gsi-btn"); 
  let opened=false;
  function open(){
    if(opened)return; opened=true;
-   try{sessionStorage.setItem("gs-intro","1")}catch(e){}
    el.classList.add("is-open"); root.classList.remove("gsi-lock");
    const hv=document.getElementById("hero-video"); if(hv){hv.currentTime=0;hv.play().catch(()=>{})}
    const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;

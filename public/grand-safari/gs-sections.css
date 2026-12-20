@@ -488,3 +488,4 @@ body:has(dialog[open]) .gs-music{opacity:0;pointer-events:none}
  #master-plan .mp-experience{scroll-margin-top:78px}
 }
 @media(max-width:600px){.gsft{padding-bottom:84px}}
+.gsl-foot{grid-template-columns:1fr!important}
