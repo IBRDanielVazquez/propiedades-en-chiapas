@@ -29,52 +29,15 @@
 <header class="header"><div class="scroll-progress" aria-hidden="true"></div>
 <a class="brand" href="#inicio" aria-label="Grand Safari, inicio"><img src="assets/logo.webp" alt="" width="62" height="62"><span><b>GRAND SAFARI</b><small>AFRICAN · RESORT</small></span></a>
 <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú"><span></span><span></span></button>
-<nav id="nav" aria-label="Navegación principal"><a href="#master-plan">Terreno</a><a href="#terrenos">Precio</a><a href="#amenidades">Amenidades</a><a href="#santuario">Santuario</a><a href="#ubicacion">Ubicación</a><a class="nav-visit" href="#visita">Visita</a></nav>
+<nav id="nav" aria-label="Navegación principal"><a href="#terrenos">Terreno</a><a href="#amenidades">Amenidades</a><a href="#santuario">Santuario</a><a href="#ubicacion">Ubicación</a><a class="nav-visit" href="#visita">Visita</a></nav>
 </header>
 <main>
 <section id="inicio" class="hero" aria-labelledby="home-title">
 <div class="hero-media"><video id="hero-video" width="910" height="512" poster="assets/intro-poster.webp" muted playsinline loop preload="none" aria-label="Video conceptual original del acceso y de los lotes"><source src="assets/intro.mp4" type="video/mp4"></video><div class="hero-gradient"></div></div><div class="cinematic-foliage hero-foliage" data-depth="-0.15" aria-hidden="true"></div>
-<div class="hero-content" data-depth="0.06"><p class="eyebrow ornament">FRACCIONAMIENTO CAMPESTRE · CHIAPAS</p><h1 id="home-title">Bienvenidos<br><i>a la aventura.</i></h1><p>Un patrimonio para su familia, en un lugar donde la naturaleza inspira una forma diferente de vivir.</p><a class="explore" href="#master-plan">Descubra Grand Safari <span aria-hidden="true">↓</span></a></div>
+<div class="hero-content" data-depth="0.06"><p class="eyebrow ornament">FRACCIONAMIENTO CAMPESTRE · CHIAPAS</p><h1 id="home-title">Bienvenidos<br><i>a la aventura.</i></h1><p>Un patrimonio para su familia, en un lugar donde la naturaleza inspira una forma diferente de vivir.</p><a class="explore" href="#terrenos">Descubra Grand Safari <span aria-hidden="true">↓</span></a></div>
 <div class="hero-credit"><span>Render conceptual · Viviendas no incluidas</span><button id="motion" class="motion" type="button" aria-label="Reproducir introducción"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:16px;height:16px;margin-left:2px"><path d="M7 4.5v15l12.5-7.5z"/></svg></button></div>
 </section>
 <div class="pattern" aria-hidden="true"></div>
-<section class="mp-section section" id="master-plan" aria-labelledby="mp-title">
-  <div class="mp-ambient" aria-hidden="true"></div>
-  <div class="wrap mp-wrap">
-    <div class="mp-heading">
-      <div><p class="eyebrow">EL TERRENO · MASTER PLAN</p><h2 id="mp-title">Descubra su próximo<br><i>patrimonio.</i></h2></div><p class="intro">Explore Grand Safari y encuentre el espacio ideal para construir su futuro.</p>
-    </div>
-    <div id="mp-inline" class="mp-inline">
-      <div id="mp-experience" class="mp-experience">
-        <div class="mp-canvas" id="mp-canvas" role="group" aria-label="Visor del Master Plan" tabindex="0" aria-describedby="mp-help">
-          <div class="mp-landscape" aria-hidden="true"></div>
-          <div id="mp-world" class="mp-world">
-            <img id="mp-image" src="assets/master-plan/master-plan-preview.webp" width="1120" height="2110" loading="lazy" decoding="async" alt="Master Plan conceptual del brochure: calles, manzanas, lotes y áreas verdes; orientación original conservada. La zona aclarada es la del plano original." draggable="false">
-            <div class="mp-markers"><button class="mp-marker" type="button" data-mp-point="a" style="--x:33.615280%;--y:9.941760%" aria-label="Santuario" aria-pressed="false"><span>A</span></button><button class="mp-marker" type="button" data-mp-point="b" style="--x:23.773580%;--y:12.875440%" aria-label="Estacionamiento" aria-pressed="false"><span>B</span></button><button class="mp-marker" type="button" data-mp-point="c" style="--x:33.136300%;--y:15.979330%" aria-label="Áreas verdes" aria-pressed="false"><span>C</span></button><button class="mp-marker" type="button" data-mp-point="d" style="--x:47.371940%;--y:46.384730%" aria-label="Lotes campestres" aria-pressed="false"><span>D</span></button><button class="mp-marker" type="button" data-mp-point="e" style="--x:49.539260%;--y:22.122930%" aria-label="Parque infantil" aria-pressed="false"><span>E</span></button><button class="mp-marker" type="button" data-mp-point="f" style="--x:59.086390%;--y:33.345810%" aria-label="Minigolf" aria-pressed="false"><span>F</span></button><button class="mp-marker" type="button" data-mp-point="g" style="--x:23.547390%;--y:18.687000%" aria-label="Granja interactiva" aria-pressed="false"><span>G</span></button></div>
-          </div>
-          <div class="mp-compass"><img src="assets/master-plan/compass.svg" width="100" height="105" alt="Orientación original: este arriba, norte a la izquierda" loading="lazy"></div>
-          <div class="mp-tools" role="group" aria-label="Exploración del plano">
-            <button type="button" id="mp-in" aria-label="Acercar" title="Acercar"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button>
-            <button type="button" id="mp-out" aria-label="Alejar" title="Alejar"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></button>
-            <button type="button" id="mp-reset" aria-label="Restablecer vista" title="Restablecer vista"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 1 2.6 6.4M3 5v7h7"/></svg></button>
-            <button type="button" id="mp-full" aria-label="Pantalla completa" title="Pantalla completa"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button>
-          </div>
-          <span id="mp-scale" class="mp-scale" aria-live="off">100 %</span><span id="mp-active-label" class="mp-active-label" hidden></span>
-          <button id="mp-gestures" type="button" class="mp-gestures" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg> <span>Explorar con gestos</span></button>
-        </div>
-        <aside class="mp-panel" aria-label="Puntos del plano original">
-          <div class="mp-panel-head"><p class="eyebrow">MASTER PLAN</p><h3>Leyenda</h3></div>
-          <div class="mp-legend" role="group" aria-label="Ubicaciones verificadas"><button class="mp-legend-item" type="button" data-mp-point="a" aria-pressed="false"><span class="mp-letter">A</span><span>Santuario</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor"><path d="M4 2l4 4-4 4"/></svg></button><button class="mp-legend-item" type="button" data-mp-point="b" aria-pressed="false"><span class="mp-letter">B</span><span>Estacionamiento</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor"><path d="M4 2l4 4-4 4"/></svg></button><button class="mp-legend-item" type="button" data-mp-point="c" aria-pressed="false"><span class="mp-letter">C</span><span>Áreas verdes</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor"><path d="M4 2l4 4-4 4"/></svg></button><button class="mp-legend-item" type="button" data-mp-point="d" aria-pressed="false"><span class="mp-letter">D</span><span>Lotes campestres</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor"><path d="M4 2l4 4-4 4"/></svg></button><button class="mp-legend-item" type="button" data-mp-point="e" aria-pressed="false"><span class="mp-letter">E</span><span>Parque infantil</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor"><path d="M4 2l4 4-4 4"/></svg></button><button class="mp-legend-item" type="button" data-mp-point="f" aria-pressed="false"><span class="mp-letter">F</span><span>Minigolf</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor"><path d="M4 2l4 4-4 4"/></svg></button><button class="mp-legend-item" type="button" data-mp-point="g" aria-pressed="false"><span class="mp-letter">G</span><span>Granja interactiva</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor"><path d="M4 2l4 4-4 4"/></svg></button></div>
-          <div id="mp-selection" class="mp-selection" aria-live="polite"><p>Seleccione un punto para localizarlo en el plano.</p></div>
-          <p id="mp-help" class="mp-note">Plano conceptual de referencia. Las amenidades son proyectadas. No representa disponibilidad ni numeración técnica de lotes.</p>
-        </aside>
-      </div>
-    </div>
-<div class="mp-terrain"><div class="mp-terrain-copy"><p class="eyebrow">RECORRIDO REAL</p><h3>Así es el terreno <i>hoy.</i></h3><p>Acceso a orilla de carretera y lotes planos. Toque el video para verlo completo con sonido.</p></div><button data-sp="clip" class="gs-vp mp-terrain-vp" type="button" data-film="terrain" aria-label="Reproducir video: Recorrido real del terreno"><video muted loop playsinline preload="none" poster="assets/prev/terreno.webp?v=2" data-src="assets/prev/terreno.mp4?v=2"></video><span class="gs-vp-shade" aria-hidden="true"></span><span class="gs-vp-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span><span class="gs-vp-label">Recorrido real del terreno</span></button></div>
-  <div class="mp-cta"><div><p>Consulte disponibilidad y condiciones comerciales vigentes.</p></div><a class="gold-button" href="https://wa.me/529612466204?text=Hola%2C%20quisiera%20consultar%20los%20terrenos%20disponibles%20en%20Grand%20Safari." target="_blank" rel="noopener noreferrer">Consultar terrenos disponibles <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></div>
-</section>
-
-<div class="chapter-seam" aria-hidden="true"><span></span></div>
 <section class="gsp" id="terrenos" aria-labelledby="lots-title">
 <div class="gsp-grid">
 <div class="gsp-copy">
@@ -97,7 +60,7 @@
 <div class="gsw-birds gsp-birds" aria-hidden="true"></div>
 <figure class="gsp-circle" data-sp="zoom"><img src="assets/lots-poster.webp" width="910" height="512" alt="Render conceptual de terrenos campestres con viviendas ilustrativas" loading="lazy" decoding="async"></figure>
 <div class="gsp-leaf" aria-hidden="true"></div>
-<img data-sp="slideR" class="gsp-ele" src="assets/elefante-cutout.webp" width="566" height="515" alt="" loading="lazy" decoding="async">
+<img data-sp="slideR" class="gsp-ele" src="assets/elefante-cutout.webp" width="566" height="515" alt="" loading="lazy" decoding="async"><button data-sp="pop" class="gs-vp gsp-real" type="button" data-film="terrain" aria-label="Reproducir video: Terreno real"><video muted loop playsinline preload="none" poster="assets/prev/terreno.webp?v=2" data-src="assets/prev/terreno.mp4?v=2"></video><span class="gs-vp-shade" aria-hidden="true"></span><span class="gs-vp-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span><span class="gs-vp-label">Terreno real</span></button>
 
 </div>
 </div>
@@ -158,7 +121,7 @@
 </main>
 <footer class="gsft" aria-label="Pie de página">
 <div class="gsft-in"><a class="gsft-brand" href="#inicio"><img src="assets/logo.webp" width="44" height="44" alt="" loading="lazy" decoding="async"><span><b>Grand Safari</b><small>African · Resort</small></span></a>
-<nav class="gsft-nav" aria-label="Secciones"><a href="#master-plan">Terreno</a><a href="#terrenos">Precio</a><a href="#amenidades">Amenidades</a><a href="#santuario">Santuario</a><a href="#ubicacion">Ubicación</a></nav>
+<nav class="gsft-nav" aria-label="Secciones"><a href="#terrenos">Terreno</a><a href="#amenidades">Amenidades</a><a href="#santuario">Santuario</a><a href="#ubicacion">Ubicación</a></nav>
 <button class="gsft-btn" type="button" data-book>Agende su recorrido</button></div>
 <div class="gsft-legal"><p>Imágenes y renders conceptuales. Viviendas no incluidas. Amenidades proyectadas. Fauna sujeta a las autorizaciones correspondientes.</p><p>© 2026 Grand Safari · Comercializa IBR360 · <a href="/privacidad">Aviso de privacidad</a> · <a href="/">Propiedades en Chiapas</a></p></div>
 </footer>
