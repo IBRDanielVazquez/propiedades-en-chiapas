@@ -489,3 +489,31 @@ body:has(dialog[open]) .gs-music{opacity:0;pointer-events:none}
 }
 @media(max-width:600px){.gsft{padding-bottom:84px}}
 .gsl-foot{grid-template-columns:1fr!important}
+/* ===== v14: composición del santuario cinematográfica, fauna fija con scroll, WhatsApp flotante, footer centrado ===== */
+.gs-sp .gsf-visual[data-sp~=iris] .gsf-comp,.js-gsr .gs-sp .gsf-visual:not(.is-in) .gsf-comp{opacity:1;transition:none;transform:none;
+ clip-path:circle(calc(8% + 70%*var(--e,1)) at 46% 40%);scale:calc(1.22 - .22*var(--e,1));translate:0 calc((var(--p,.5) - .5)*-50px);filter:drop-shadow(0 26px 30px #202b1a33) blur(calc((1 - var(--e,1))*6px)) saturate(calc(.6 + .4*var(--e,1)))}
+.gs-sp .gsf-visual[data-sp~=iris]:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 42%,#fff8 50%,transparent 58%) calc(var(--p,.5)*260% - 130%) 0/220% 100% no-repeat;-webkit-mask:url(assets/santuario/composicion-fauna.webp) center/100% 100% no-repeat;mask:url(assets/santuario/composicion-fauna.webp) center/100% 100% no-repeat;opacity:calc(var(--e,1)*.8);mix-blend-mode:soft-light}
+.gs-sp .gsf-visual[data-sp~=iris] .gsp-birds{translate:calc((var(--p,.5) - .5)*-160px) calc((var(--p,.5) - .5)*-90px)}
+/* Fauna: sección fija; el scroll vertical recorre la galería */
+.gs-pin-host{overflow:clip}
+.gs-pin{height:calc(100svh + var(--pin,0px));padding:0!important}
+.gs-pin-stick{position:sticky;top:68px;height:calc(100svh - 68px);display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-block:20px}
+.gs-pin .gsr-rail{scroll-snap-type:none;overflow-x:hidden;scroll-behavior:auto}
+.gs-pin .gsr-card img{scale:calc(1.06 + .08*var(--pr,0))}
+@media(max-width:700px){.gs-pin .gsr-rail{grid-auto-columns:min(80vw,calc((100svh - 68px - 300px)*.8))}.gs-pin .gsr-head h2{font-size:34px}.gs-pin-stick{padding-block:12px}}
+@media(min-width:701px){.gs-pin-stick{top:84px;height:calc(100svh - 84px)}}
+/* WhatsApp flotante */
+.gs-wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:61;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;box-shadow:0 10px 26px #0006;transition:transform .3s}
+.gs-wa svg{width:32px;height:32px}
+.gs-wa:before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:gsPulse 2.4s ease-out infinite}
+.gs-wa:hover{transform:scale(1.08)}
+body:has(dialog[open]) .gs-wa{opacity:0;pointer-events:none}
+html.gsi-lock .gs-wa{opacity:0}
+/* Footer centrado */
+.gsft-in{flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.gsft-brand{justify-content:center}
+.gsft-nav{justify-content:center}
+.gsft-legal{text-align:center}
+@media(max-width:600px){.gsft-btn{width:auto;min-width:240px}}
+.gs-pin-stick{width:100%;min-width:0}.gs-pin-stick>*{min-width:0;max-width:100%}.gs-pin .gsr-rail{width:100%;max-width:min(1440px,100%);align-self:center}
+@media(min-width:701px){.gs-pin .gsr-rail{grid-auto-columns:clamp(240px,min(31vw,calc((100svh - 84px - 290px)*.8)),460px)}}
