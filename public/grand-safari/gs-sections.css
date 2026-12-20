@@ -517,3 +517,16 @@ html.gsi-lock .gs-wa{opacity:0}
 @media(max-width:600px){.gsft-btn{width:auto;min-width:240px}}
 .gs-pin-stick{width:100%;min-width:0}.gs-pin-stick>*{min-width:0;max-width:100%}.gs-pin .gsr-rail{width:100%;max-width:min(1440px,100%);align-self:center}
 @media(min-width:701px){.gs-pin .gsr-rail{grid-auto-columns:clamp(240px,min(31vw,calc((100svh - 84px - 290px)*.8)),460px)}}
+/* ===== v15: características del precio, amenidades fijas y videos por scroll ===== */
+.js-gsr .gsp-copy:not(.is-in)>.gsp-feats,.js-gsr .gsp-copy:not(.is-in)>.gsp-pill{opacity:1;transform:none}
+.gs-sp [data-sp~=feat]{--ei:clamp(0,calc(var(--e,1)*1.7 - var(--i,0)*.35),1);opacity:calc(.1 + .9*var(--ei,1));translate:0 calc((1 - var(--ei,1))*46px);scale:calc(.7 + .3*var(--ei,1))}
+.gs-sp [data-sp~=feat] svg{rotate:calc((1 - var(--ei,1))*-90deg);scale:calc(.5 + .5*var(--ei,1))}
+.gs-sp [data-sp~=feat] svg :is(path,circle,rect,line,polyline){stroke-dasharray:100;stroke-dashoffset:calc(100 - 100*var(--ei,1))}
+.gs-sp [data-sp~=feat] b,.gs-sp [data-sp~=feat] span{letter-spacing:calc((1 - var(--ei,1))*.2em)}
+.gs-sp [data-sp~=feat]+[data-sp~=feat]{border-left-color:rgb(32 43 26 / calc(.2*var(--ei,1)))}
+.gs-sp [data-sp~=pillin]{clip-path:inset(0 calc((1 - var(--e,1))*100%) 0 0 round 14px);translate:calc((1 - var(--e,1))*-30px) 0}
+.gs-amen-pin.gs-pin .gs-pin-stick{justify-content:center}
+.gs-amen-pin.gs-pin{height:calc(100svh + var(--pin,0px))}
+@media(max-width:700px){.gs-amen-pin.gs-pin .gsr-rail{grid-auto-columns:min(82vw,calc((100svh - 68px - 120px)*.8))}}
+@media(min-width:701px){.gs-amen-pin.gs-pin .gsr-rail{grid-auto-columns:clamp(260px,min(31vw,calc((100svh - 84px - 120px)*.8)),520px)}}
+.gs-vp video{transition:none}

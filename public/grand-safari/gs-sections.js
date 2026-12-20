@@ -75,7 +75,6 @@ const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){s.classL
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const load=v=>{if(v.dataset.src){v.src=v.dataset.src;v.removeAttribute("data-src")}};
 if(reduced||!("IntersectionObserver" in window))return;
-const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){load(v);v.muted=true;const p=v.play();p&&p.catch(()=>{})}else if(!v.paused)v.pause()}),{rootMargin:"150px 0px",threshold:.15});
-vids.forEach(v=>io.observe(v));
+/* reproducción controlada por scroll en gs-scroll.js */
 document.addEventListener("visibilitychange",()=>{if(document.hidden)vids.forEach(v=>v.pause())});
 })();
